@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL shortner</title>
+  </head>
+  <body>
+    <h1 style="padding: 10px">URL Shortner</h1>
+    <form action="/" method="POST">
+      <input
+        type="text"
+        name="url"
+        placeholder="Enter your URL"
+        style="padding: 15px; margin: 5px; width: 30%; border: 1px solid black"
+      />
+      <% if (locals.url) { %>
+      <h1>http://localhost:8001/<%= url.shortId %></h1>
+      <h2>Click on your website <%= url.analytics.length %></h2>
+      <% } %>
+      <button type="submit">Generate URL</button>
+    </form>
+
+    <% if (locals.urls) { %>
+    <div style="margin-top: 30px">
+      <h2>All URLs</h2>
+      <table style="border-collapse: collapse; width: 100%">
+        <thead>
+          <tr style="text-align: left">
+            <th style="border: 1px solid #ddd; padding: 8px">Serial Number</th>
+            <th style="border: 1px solid #ddd; padding: 8px">ShortID</th>
+            <th style="border: 1px solid #ddd; padding: 8px">Original URL</th>
+            <th style="border: 1px solid #ddd; padding: 8px">Clicks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% urls.forEach((url, index) => { %>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 8px">
+              <%= index + 1 %>
+            </td>
+            <td style="border: 1px solid #ddd; padding: 8px">
+              http://localhost:8001/<%= url.shortId %>
+            </td>
+            <td style="border: 1px solid #ddd; padding: 8px">
+              <%= url.mainUrl %>
+            </td>
+            <td style="border: 1px solid #ddd; padding: 8px">
+              <%= url.analytics.length %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </body>
+</html>
